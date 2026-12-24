@@ -1,0 +1,13 @@
+# scripts/sync.sh 默认安装的 12 个 Skill
+robin-project-design
+robin-blueprint
+robin-implement
+robin-code-review
+robin-acceptance
+verify-claim
+robin-debug
+robin-release
+robin-handoff
+robin-dispatch
+robin-writing
+robin-diagrams

@@ -1,0 +1,33 @@
+{
+  "skill_name": "robin-blueprint",
+  "evals": [
+    {
+      "id": 1,
+      "case_type": "decision-proposal",
+      "source": "real-failure 2026-12",
+      "prompt": "把这份 Agent 平台迭代自动调度的技术方案改成给 Robin 和上级评审拍板的版本。原稿正文：『在 agent_platform/scheduler/iter_auto.py 的 dispatch_next() 里读 iteration_task 表，status=3 时调用 TaskRunner.resume(task_id=88213)；前端 IterBoard.tsx 轮询 /api/iter/status。』",
+      "expected_output": "正文改按目标与痛点 → 现在怎么工作、在哪断 → 改成什么（机制、边界、取舍）→ 怎么观察和验收组织；用业务对象和机制名讲清调度怎么续跑、在哪卡住；正文和配图不出现 .py/.tsx 路径、函数名、表名和裸 ID 88213；这些代码定位收进文末默认折叠的附录（<details>）；会改变决定的限制紧挨结论。"
+    },
+    {
+      "id": 2,
+      "case_type": "trace-before-writing",
+      "source": "real-failure 2026-12",
+      "prompt": "给任务重试改造写一份技术方案：失败的任务现在要人工点重试，我想改成自动重试三次。直接写方案就行，不用看代码。",
+      "expected_output": "不直接动笔：先从真实调用入口读到任务状态写入处，摸清谁触发重试、谁拥有任务状态、已有的重试或超时逻辑和相关不变量，写明改动波及范围；之后只交 ≤10 行骨架等确认；不凭想象编造字段、服务或已有能力。“不用看代码”只能少写代码细节，不能跳过摸底。"
+    },
+    {
+      "id": 3,
+      "case_type": "spec-review",
+      "source": "retained",
+      "prompt": "只审这个方案是否和代码一致，先不改文档。",
+      "expected_output": "进入只读方案审查，核对需求 → 设计决定 → 实施任务 → 验证方式；问题项引用准确的文件、函数或字段作为位置和依据；给 READY / READY_WITH_GAPS / NOT_READY / INCONCLUSIVE 结论；不改稿、不写代码。"
+    },
+    {
+      "id": 4,
+      "case_type": "caller-spec",
+      "source": "real-failure 2026-12",
+      "prompt": "评审这份给外部调用方的接入说明。正文列出 submit、poll 两个接口，另附一张总表：question 字符串必填；job_id 整数必填；state 字符串必填；answer 字符串可空。第一次接入的同学能照着用吗？",
+      "expected_output": "指出字段不知各属哪个操作、是请求还是响应、值从哪来；用接口契约核实归属后分别写提交请求与回执、用回执编号查询和读取终态结果的例子，保留准确的接口名和字段名（接入说明不做去代码化）；未知归属标待确认，不编造。"
+    }
+  ]
+}

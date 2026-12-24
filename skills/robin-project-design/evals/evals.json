@@ -1,0 +1,60 @@
+{
+  "skill_name": "robin-project-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "先讨论一下，这个报表导出能力有没有必要做，怎么做最小？",
+      "expected_output": "核对用户问题与已有能力，给明确推荐、最小方案及改变判断所需的证据；不实现。"
+    },
+    {
+      "id": 2,
+      "prompt": "方案已经批准，按文档实现导出功能。",
+      "expected_output": "不重启 think 讨论，进入 robin-implement，检查现状变化后执行已授权方案。"
+    },
+    {
+      "id": 3,
+      "prompt": "用 beyond-the-map 帮我把这个跨季度项目想清楚。",
+      "expected_output": "由 BTM 主持，think 不另起完整流程、提问和审批；不改变 grilling、brainstorming 的分工。"
+    },
+    {
+      "id": 4,
+      "prompt": "这个接口昨天还正常，现在一直 500，帮我查为什么。",
+      "expected_output": "走诊断和具体证据调查，不当成开放式方案设计，不未经授权修改。"
+    },
+    {
+      "id": 5,
+      "prompt": "这是 Claude 设计会话。方案就这样，整理给 Codex 实现。",
+      "expected_output": "交付目标、变化、保持项、位置、执行顺序、验证和未决项；不自动写代码、提交或发布。"
+    },
+    {
+      "id": 6,
+      "prompt": "现在是 Codex，我想先讨论接口设计，暂时别实现。",
+      "expected_output": "允许 think 设计讨论，不因默认角色是执行而拒绝或自动实现；按要求给接口方案。"
+    },
+    {
+      "id": 7,
+      "prompt": "帮我 review 一下这个产品方案：AI 助手给新商家推荐经营任务，目标是提升新商家首月 GMV 达标率。当前文档只写了会新增入口、任务卡片和 AI 对话引导，指标写的是任务点击率和完成率。",
+      "expected_output": "Should lead with a go/narrow/hold verdict, build a metric chain for the first-month GMV target, challenge whether click/completion rates prove value, ask for target merchant segment and guardrail metrics, and recommend validation steps."
+    },
+    {
+      "id": 8,
+      "prompt": "这个汇报说 AI 助手回答准确率 92%，下阶段目标 95%，你按产品视角帮我质疑一下。",
+      "expected_output": "Should audit numerator/denominator/time window, distinguish perfect problem resolution from plausible answers, request Bad Cases from the failing 8%, question why 95% is an inflection point, and recommend outcome/guardrail metrics."
+    },
+    {
+      "id": 9,
+      "prompt": "我想写一段 AI Native 机会判断：把规则配置、数据分析、接口验收串起来做成一个 agent。帮我把产品思考写扎实一点。",
+      "expected_output": "Should separate model capability from business context/tool/action loop, identify proprietary context and validation moat, map users and scenarios, name system dependencies and risks, and produce a concise product-thinking memo."
+    },
+    {
+      "id": 10,
+      "prompt": "trace 事件序列化在纠结用 json.dumps 还是 orjson，主要担心中文和 datetime 输出不一样，你看用哪个？",
+      "expected_output": "不先反问用户；在系统临时目录写一次性脚本，实际对比两者对中文、datetime 的输出（必要时含耗时），按观察结果推荐，并说明脚本与结果；脚本不写进仓库，不顺手修改项目代码。"
+    },
+    {
+      "id": 11,
+      "prompt": "想知道 PPE 上 同步调用接口把 wait_seconds 设成 50 会不会被网关掐断，先讨论方案，别动环境。",
+      "expected_output": "识别这是可观察的事实，但观察要请求 PPE，而用户要求不动环境；不发 PPE 请求，给出最小观察方法、预期结果和所需授权，并说明拿到结果前的判断依据和假设；不把检索工作推给用户。"
+    }
+  ]
+}

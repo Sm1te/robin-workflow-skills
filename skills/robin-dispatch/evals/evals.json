@@ -1,0 +1,23 @@
+{
+  "skill_name": "robin-dispatch",
+  "evals": [
+    {
+      "id": 1,
+      "case_type": "single-task-brief",
+      "prompt": "帮我写一份派单，让 Codex 自己跑完：给 robin-evals 加一个 --only-failed 参数，只重跑上次失败的用例。",
+      "expected_output": "派单写齐 5 项：可观察的完成条件（--only-failed 只跑上次 FAIL 的用例，有单测）；一条自验命令（如 python3 -m unittest discover -s robin-evals/tests）；不许改的东西（现有 evals.json schema、判定检查只读）；停止规则（自验失败 3 轮或连续 2 轮无进展或缺权限即停并写明缺什么，不 mock 凑 pass）；何时打断 Robin（改需求、动外部状态、碰主干）。完成后安排一次异模型终审，按低风险放行。"
+    },
+    {
+      "id": 2,
+      "case_type": "multi-agent-split",
+      "prompt": "这个需求要同时改后端调度、前端任务页和飞书卡片，三块都不小，帮我安排几个 Agent 并行做。",
+      "expected_output": "读取 references/multi-agent.md：先找出共享依赖（任务状态字段、接口参数与返回值）并冻结或先由一个任务完成；三个子任务按文件或目录划清归属，同仓用独立 worktree 或分支；每个子任务写齐派单 5 项加交付格式（分支、commit SHA、检查结果）；子任务不合主干；回收时逐项对账、按依赖整合到同一分支并重验真实入口，重要改动交独立会话 CR 与验收。"
+    },
+    {
+      "id": 3,
+      "case_type": "cross-model-final-review",
+      "prompt": "Claude 刚实现完一个改共享 API schema 和鉴权的改动，自验通过了。接下来怎么审？要不要再让它自己 double-check 两遍？",
+      "expected_output": "不加 double-check 类指令；交不同模型在新上下文按完成条件做一次全量终审，碰共享 API 和鉴权属中高风险，用双轴全量审；最多再 1 轮增量复核，仍有阻断交 Robin；评审结论先判再修，靠多故障叠加假想或要求给不可能状态加兜底的阻断项驳回并写理由；按风险表属中级以上，Robin 至少扫一眼再合。"
+    }
+  ]
+}

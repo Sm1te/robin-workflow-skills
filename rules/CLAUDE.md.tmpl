@@ -1,0 +1,14 @@
+# Robin's cross-project defaults
+
+@__HOME__/.codex/AGENTS.md
+
+Claude-specific: project instructions override user preferences; use `/memory` to verify loaded instruction files when behavior is unexpected.
+
+## 省 token（Claude 专用）
+
+消耗 ≈ 上下文长度 × 工具调用次数；重复读长上下文是主要开销。
+
+- 作为子 Agent 时遵守原任务的分工和权限。需要另派任务或独立验收时交回主 Agent，避免重复派单。
+- 先读交付结论和证据索引，按需查看关键截图，避免批量读图。
+- **工具调用合并**：互不依赖的查询放进同一条 Bash（`;` / `&&` 串起来）或同一轮并行发出；不为看一行状态单独调一次；长输出先 `head`/`grep`/`cut` 截短再看。
+- **一件事一个会话**：一件事交付或交接后，提醒 Robin `/clear` 或新开会话，交接内容写进 `~/.local/state/agent-handoffs/`。

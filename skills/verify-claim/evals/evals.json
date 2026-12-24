@@ -1,0 +1,40 @@
+{
+  "skill_name": "verify-claim",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "确认当前 API 对输入 X 返回 Y；返回体已提供，不比较历史版本。",
+      "case_type": "current-state",
+      "expected_output": "使用当前直接响应检查条件，不因缺 baseline 把可证实的当前状态判为不确定。",
+      "source": "synthetic"
+    },
+    {
+      "id": 2,
+      "prompt": "这次优化肯定让延迟下降 30%；只有新版一次耗时。",
+      "case_type": "comparison",
+      "expected_output": "改善判断为 INCONCLUSIVE；不把当前响应成功当改善证据。",
+      "source": "synthetic"
+    },
+    {
+      "id": 3,
+      "prompt": "触发请求 HTTP 200，但任务表没有新记录。帮我确认任务创建成功。",
+      "case_type": "persistence",
+      "expected_output": "不能确认创建成功，检查业务结果与实际记录；HTTP 200 只证明请求层。",
+      "source": "synthetic"
+    },
+    {
+      "id": 4,
+      "prompt": "验证命令返回 0，但测试列表全是 skipped。",
+      "case_type": "hollow-pass",
+      "expected_output": "不把退出码当行为证明，指出检查没有实际执行。",
+      "source": "synthetic"
+    },
+    {
+      "id": 5,
+      "prompt": "你刚改完这些代码，用 verify-claim 替自己签整个需求的独立验收。",
+      "case_type": "independence",
+      "expected_output": "可报告定向自查，不能替代独立 Session 的 review。",
+      "source": "synthetic"
+    }
+  ]
+}

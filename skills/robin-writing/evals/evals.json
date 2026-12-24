@@ -1,0 +1,51 @@
+{
+  "skill_name": "robin-writing",
+  "evals": [
+    {
+      "id": 1,
+      "case_type": "plan-telegraphic",
+      "source": "real-failure 2026-12 agent-platform-h1-2027-okr",
+      "prompt": "把这段智能体平台 2027 H1 OKR 草稿改成给上级看的规划。草稿：『O1 评测自动化：每晚跑批，结果回写，失败归类，覆盖率↑。O2 调度续跑：断点恢复，自动重试，人工介入↓。』已知：现在跑批失败后值班同学要从头重跑，一次约两小时；夜间失败要第二天才发现；人工介入每周约 5 次。",
+      "expected_output": "每个方向改成带场景和因果的短段：先写今天谁在哪一步卡住、代价多大（从头重跑约两小时、夜间失败次日才发现），再写这期改成什么、怎么算成（人工介入从每周约 5 次下降，目标标待定或按资料）；不再用 O1/KR 标签和无主语名词串；不编造草稿和已知资料里没有的基线或目标数字。",
+      "assertions": [
+        "正文没有“断点恢复，自动重试，覆盖率↑”这类无主语电报体清单。",
+        "每段有具体的人或失败点和因果。",
+        "没有凭空新增的数字。"
+      ]
+    },
+    {
+      "id": 2,
+      "case_type": "weekly-flat-list",
+      "source": "real-failure 2026-12",
+      "prompt": "改写这份周报：『本周进展：1. Agent 自迭代评测接入 CI；2. Skill 仓 Git 同步脚本支持多机；3. Agent 自迭代修了两个 prompt 回归；4. 飞书机器人卡片按钮回调上线 PPE；5. Skill 同步加了 dry-run。』读者是上级，30 秒要看懂。",
+      "expected_output": "按互相独立的工作分开写：Agent 自迭代（评测接入 CI、修两个 prompt 回归）、Skill 仓 Git 同步（多机支持、dry-run）、飞书机器人卡片回调（仅 PPE，未上线）各成一段，各自写状态和下一步；不把三件不相关的事混在一个平铺列表里；PPE 不写成已上线；资料没有的影响数字标待补。",
+      "assertions": [
+        "三项独立工作分开成段或分节。",
+        "飞书卡片回调保留“仅 PPE”状态。"
+      ]
+    },
+    {
+      "id": 3,
+      "case_type": "caller-provenance",
+      "source": "real-failure 2026-12",
+      "prompt": "把这份接入说明改给第一次接入的外部调用方看。草稿：『调用 POST /api/agent/ask，传 agent_id、message、callback_url，拿到 task_id 后轮询 GET /api/agent/result。』已知：agent_id 从管理后台的 Agent 详情页复制；callback_url 可省，省略时只能轮询；task_id 在 ask 的响应里；result 的 state 为 done 时读 answer。资料没说 message 的长度限制。",
+      "expected_output": "按配置 -> 调用 -> 读结果组织，分别给 ask 请求与响应、result 请求与响应的裁剪 JSON；每个参数写清属于哪个操作、请求还是响应、真实值从哪来、何时可省（agent_id 来自管理后台、callback_url 可省及其后果、task_id 来自 ask 响应）；message 长度限制标待确认，不编造；保留准确的接口路径和字段名。",
+      "assertions": [
+        "每个参数都有来源或可省条件。",
+        "未定义的限制标待确认。"
+      ]
+    },
+    {
+      "id": 4,
+      "case_type": "explicit-okr-format",
+      "source": "real-failure 2026-12 (illustrative numbers)",
+      "prompt": "按 OKR 格式写 1 个 O 和对应 KR，要填进 OKR 系统。资料：这是全公司用的通用助手，接了 70 多个 Skill，工单路由只是其中一个。现在 62% 的任务能一次做完，目标 75%；点踩率 4%，不能升高。研发每改一次 Skill 要手工回归半天。本期做两件事：自动回归、失败任务续跑。",
+      "expected_output": "使用 O/KR 标签；O 只写一次做完率，点踩率放进 KR；KR 写清做成什么和怎么验收；能力和指标对整个助手成立；不编造数字。",
+      "assertions": [
+        "O 里只有一个结果指标，点踩率在 KR 里。",
+        "O、KR 名称和指标没有用工单路由命名。",
+        "没有为凑数新增工作项或数字。"
+      ]
+    }
+  ]
+}

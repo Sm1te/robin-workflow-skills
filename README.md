@@ -56,8 +56,8 @@ Gemini CLI 不装 Hook，只装 Skill 和规则。另外需要说明：Hook 只�
 | 单点查证 | [`verify-claim`](skills/verify-claim/SKILL.md) | 30 秒内用直接证据确认或否定一个具体判断，不替代整单验收 |
 | 排障 | [`robin-debug`](skills/robin-debug/SKILL.md) | 线上异常先止损再查因，本地问题先做出能稳定复现的最小例子，默认只读 |
 | 交接 | [`robin-handoff`](skills/robin-handoff/SKILL.md) | 换会话或换机器前写交接单，让下一个会话不丢上下文直接接着做 |
-| 技术写作 | [`robin-writing`](skills/robin-writing/SKILL.md) | 起草或改写规划、周报、技术长文、复盘、评测报告和外部接入说明，去掉黑话和翻译腔 |
-| 架构绘图 | [`robin-diagrams`](skills/robin-diagrams/SKILL.md) | 画架构图、机制图和规划全景图（SVG / HTML / PNG），带 4 套主题与真实浏览器截图自检 |
+| 技术写作 | [`robin-writing`](skills/robin-writing/SKILL.md) | 起草或改写规划、周报、技术长文、复盘、评测报告和外部接入说明，也写界面文案；标准是读得出口、没有 AI 味 |
+| 架构绘图 | [`robin-diagrams`](skills/robin-diagrams/SKILL.md) | 先判断图型，再画系统架构图、业务流程图、业务版图、路线图或原理对比图（SVG / HTML / PNG），默认暖纸配色，真实浏览器截图自检 |
 
 ## 安装与更新
 
